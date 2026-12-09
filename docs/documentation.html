@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Atul's garage — project documentation</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+  :root {
+    --ink: #0d0f14; --ink-2: #3a3f4b; --ink-3: #6b7180; --line: #d9dce3; --accent: #d94e3c; --accent-soft: #fff1ee;
+    --code-bg: #f4f5f8;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 10.5pt; }
+  body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: var(--ink); line-height: 1.5; margin: 0; }
+  h1, h2, h3, h4 { font-family: "Space Grotesk", "Inter", Arial, sans-serif; letter-spacing: -0.01em; line-height: 1.15; }
+  h1 { font-size: 30pt; margin: 0 0 6pt; }
+  h2 { font-size: 17pt; margin: 26pt 0 8pt; padding-top: 10pt; border-top: 1px solid var(--line); page-break-after: avoid; }
+  h3 { font-size: 12.5pt; margin: 16pt 0 5pt; page-break-after: avoid; }
+  h4 { font-size: 10.5pt; margin: 12pt 0 3pt; color: var(--ink-2); page-break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 2.5pt; }
+  li > ul, li > ol { margin-top: 2pt; }
+  code, pre, kbd { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.86em; }
+  code { background: var(--code-bg); padding: 0.5pt 3pt; border-radius: 3px; }
+  pre { background: var(--code-bg); padding: 8pt 10pt; border-radius: 4px; overflow: hidden; white-space: pre-wrap; margin: 4pt 0 10pt; page-break-inside: avoid; }
+  pre code { background: none; padding: 0; }
+  kbd { background: #fff; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 3px; padding: 0 4pt; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 12pt; font-size: 0.93em; page-break-inside: avoid; }
+  th, td { text-align: left; vertical-align: top; padding: 4.5pt 6pt; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; color: var(--ink-2); font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1.5px solid var(--ink-2); }
+  td:first-child { white-space: nowrap; }
+  .meta { font-family: "JetBrains Mono", Menlo, monospace; font-size: 8.5pt; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .lead { font-size: 12pt; color: var(--ink-2); max-width: 60ch; }
+  .cover { height: 245mm; display: flex; flex-direction: column; justify-content: flex-end; page-break-after: always; }
+  .cover .rule { height: 3px; background: var(--accent); width: 72pt; margin: 14pt 0 22pt; }
+  .cover dl { display: grid; grid-template-columns: 90pt 1fr; gap: 3pt 12pt; margin-top: 28pt; font-size: 9.5pt; }
+  .cover dt { color: var(--ink-3); }
+  .cover dd { margin: 0; }
+  .toc ol { columns: 2; column-gap: 24pt; padding-left: 16pt; }
+  .toc li { break-inside: avoid; }
+  figure { margin: 10pt 0 14pt; page-break-inside: avoid; }
+  figure img { display: block; max-width: 100%; max-height: 105mm; width: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: 4px; }
+  .two figure img { width: 100%; max-height: none; }
+  figcaption { font-size: 8.8pt; color: var(--ink-3); margin-top: 4pt; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+  .callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 7pt 10pt; margin: 8pt 0 12pt; page-break-inside: avoid; }
+  .callout p:last-child { margin-bottom: 0; }
+  .small { font-size: 0.9em; color: var(--ink-2); }
+  .pb { page-break-before: always; }
+  .nowrap td:first-child { white-space: nowrap; }
+  footer.sig { margin-top: 30pt; padding-top: 10pt; border-top: 1px solid var(--line); font-size: 8.8pt; color: var(--ink-3); }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <p class="meta">Project documentation · December 2026</p>
+  <h1>Atul's garage</h1>
+  <p class="lead">The drivable 3D companion to atuldeepsingh.com: what was built, how it works, the decisions and dead ends on the way, how it was verified, and what is left for you to decide.</p>
+  <div class="rule"></div>
+  <dl>
+    <dt>Project</dt><dd><code>/home/atul/Desktop/private/new_uk1</code></dd>
+    <dt>Stack</dt><dd>React 19 · Vite 7 · TypeScript 5.9 · Three.js 0.187 · @react-three/fiber 9 · drei 10 · @react-three/rapier 2 · Tailwind 4 · Zustand 5</dd>
+    <dt>Run</dt><dd><code>npm install &amp;&amp; npm run dev</code></dd>
+    <dt>Build</dt><dd><code>npm run build</code> → <code>dist/</code> (typecheck + Vite)</dd>
+    <dt>Source</dt><dd>42 files, ≈ 6 000 lines under <code>src/</code>; one content file <code>src/data/portfolio.ts</code></dd>
+    <dt>Status</dt><dd>Complete and verified headlessly; needs a run on real hardware for frame rate, feel and sound</dd>
+  </dl>
+</section>
+
+<section class="toc">
+  <h2 style="border-top:0; margin-top:0; padding-top:0">Contents</h2>
+  <ol>
+    <li>What this is</li>
+    <li>The brief and how it changed</li>
+    <li>Iterations and why each was abandoned</li>
+    <li>Final architecture</li>
+    <li>The world, area by area</li>
+    <li>Controls</li>
+    <li>The car: physics</li>
+    <li>The stunt park</li>
+    <li>Terrain, grass and scenery</li>
+    <li>Day and night</li>
+    <li>Sound</li>
+    <li>HUD, panels and the fallback</li>
+    <li>Performance and quality tiers</li>
+    <li>Accessibility</li>
+    <li>Content and the data file</li>
+    <li>Verification</li>
+    <li>Problems found and fixed</li>
+    <li>Deploy</li>
+    <li>Tuning reference</li>
+    <li>Assumptions, stubs and open decisions</li>
+    <li>File map</li>
+    <li>Sources</li>
+  </ol>
+</section>
+
+<h2>1. What this is</h2>
+<p>A small island you drive a toy car around to discover a developer portfolio, in the spirit of <a href="https://bruno-simon.com/">bruno-simon.com</a>. Seven areas hold the content: your name in knockable 3D letters, the tech stack as a pyramid of crates, experience as pillars, projects as billboards, contact as a mailbox and blocks, the blog as a notice board with the posts pinned to it, and a Hot Wheels stunt park with a loop, jump, hoop and quarter pipe. Driving up to something and pressing <kbd>E</kbd> opens the actual content as HTML.</p>
+<p>It is a <strong>companion</strong> to the regular site, not a replacement. atuldeepsingh.com stays as it is; every "site" link in the world points back to it, and browsers that can't run WebGL get a card that sends them there.</p>
+<figure>
+  <img src="images/fig-01-start-day.jpg" alt="Start pad in daylight with the welcome card">
+  <figcaption>Fig. 1 — The start pad: welcome card, painted tagline, lavender letters, lanterns and benches, paths leading to each area. (All screenshots in this document are from headless Chrome at low quality with a reduced grass count; the real thing is denser.)</figcaption>
+</figure>
+
+<h2>2. The brief and how it changed</h2>
+<p>The original request (5 December) asked for a 3D version of the existing portfolio: a single-page app with a scroll-driven camera moving through one scene, one stop per section, a distributed-system centrepiece in the hero that visualises "beyond the happy path" (a message that fails, retries and recovers), floating stack tiles, a 3D timeline, tilting project cards and a contact section. Non-negotiables: 60 fps on mid-range laptops, lazy-loaded assets, pixel ratio capped at 2, a 2D fallback for mobile and low-power devices, <code>prefers-reduced-motion</code>, all content as real HTML, keyboard navigation, the existing meta/OG tags, a loading screen with progress, a single data file, deploy steps, and a list of assumptions. Brand continuity: the dark base <code>#0D0F14</code>, <code>logo.png</code>, one accent, Inter or Space Grotesk.</p>
+<p>The direction then changed three times on your feedback:</p>
+<table class="nowrap">
+  <tr><th>Round</th><th>Feedback</th><th>Response</th></tr>
+  <tr><td>1</td><td>Build it in stages, hero first</td><td>Scroll-driven scene with the distributed-system hero, then all sections</td></tr>
+  <tr><td>2</td><td>"The UI is not working properly … make something different … look for inspirations"</td><td>Researched 2026 trends; proposed an engineering-drawing-set concept</td></tr>
+  <tr><td>3</td><td>"This is worse. Create something like bruno-simon.com"</td><td>Rebuilt as a drivable world with physics</td></tr>
+  <tr><td>4</td><td>"There is no visible ground, make it look like the Bruno Simon page"</td><td>Painted island, tiled paths, grass, water, trees, lanterns</td></tr>
+  <tr><td>5</td><td>Faster car, dark mode</td><td>Speed up; day/night theme with lamps, headlights, fireflies</td></tr>
+  <tr><td>6</td><td>"I just need the driving version, we already have the portfolio"</td><td>Removed the duplicate HTML page; everything links to the live site</td></tr>
+  <tr><td>7</td><td>"Make a playground area for activities like Hot Wheels"</td><td>Stunt park; car physics rewritten for loops and jumps</td></tr>
+  <tr><td>8</td><td>Realistic grass and surroundings, slightly slower car, sounds</td><td>Curved clumped grass, sky, flowers, trees; 21 m/s; synthesised audio</td></tr>
+  <tr><td>9</td><td>"Add my blog section as well" (blog.atuldeepsingh.com)</td><td>Blog area: notice board with the six posts, panel with links</td></tr>
+</table>
+
+<h2>3. Iterations and why each was abandoned</h2>
+<h3>3.1 Scroll-driven scene (abandoned)</h3>
+<p>A fixed WebGL canvas behind a scrolling document, camera on a Catmull-Rom path through five stops, drei <code>&lt;Html&gt;</code> labels, a packet state machine for the fail → retry → recover → dead-letter story, floating stack tiles, a 3D timeline, tilting cards. It worked at 1440×900 but at 1366×768 the headline wrapped to five lines and pushed the content below the fold; the drei <code>Html</code> portals also proved fragile (they defaulted to the scrolling <code>#root</code> because the canvas used <code>eventSource</code>, so labels scrolled away; drei also overwrites inline <code>transform</code> on the element that receives <code>className</code>).</p>
+<h3>3.2 Engineering drawing set (abandoned)</h3>
+<p>Dark paper, red "redline" accent, Archivo + IBM Plex Mono, a fixed frame with grid rulers and a title block, and an exploded isometric wireframe of the order pipeline with red-pen annotations for the retry and dead-letter paths. Technically sound (orthographic camera, hidden-line occluders, SVG fallback sharing the same projection maths) but you judged it worse than the first. Dropped entirely.</p>
+<div class="two">
+  <figure><img src="images/fig-12-iteration-scroll.jpg" alt="Scroll-driven hero"><figcaption>Fig. 2 — Iteration 1: scroll-driven hero with the distributed-system centrepiece.</figcaption></figure>
+  <figure><img src="images/fig-13-iteration-drawing.jpg" alt="Drawing-set hero"><figcaption>Fig. 3 — Iteration 2: the engineering drawing set.</figcaption></figure>
+</div>
+<h3>3.3 Drivable world (kept)</h3>
+<p>Physics via Rapier, an arcade car, a fixed-angle follow camera, zones with HTML panels. The first version had a flat sand plane with a grid that disappeared into the fog ("there is no visible ground"); the painted island replaced it. Everything after that is refinement of this version.</p>
+<figure><img src="images/fig-14-first-world.jpg" alt="First world version"><figcaption>Fig. 4 — The first drivable version before the terrain work: flat sand with a grid, the project boards, a stray letter the car had carried along.</figcaption></figure>
+
+<h2>4. Final architecture</h2>
+<h3>4.1 Layers</h3>
+<ul>
+  <li><strong>Shell</strong> (always loaded, ≈ 25 kB gzip): <code>App</code>, the loading screen, the HUD, the fallback card, the store and input handling.</li>
+  <li><strong>World</strong> (lazy chunk, loaded only in play mode): the R3F <code>Canvas</code>, Rapier <code>Physics</code>, and every 3D component. Three.js (193 kB gzip), fiber + drei (124 kB), Rapier (841 kB; the <code>rapier3d-compat</code> package embeds its WASM as base64) and the world code (22 kB) are separate chunks.</li>
+  <li><strong>Content</strong>: a single file, <code>src/data/portfolio.ts</code>, holding bio, stack, experience, projects, links, zone copy, welcome and fallback text and the controls list. Nothing else contains copy.</li>
+</ul>
+<h3>4.2 State</h3>
+<p>Two kinds, deliberately separated:</p>
+<ul>
+  <li><strong>React state</strong> in a Zustand store (<code>store/useAppStore.ts</code>): mode (play / fallback), started, loading stage and progress, quality, theme, sound, active zone, focused project, open project, panel open, reset counter, knocked pins, stunt tallies, toast. Components subscribe to the slices they render.</li>
+  <li><strong>Per-frame mutable state</strong>, never through React: <code>carState</code> (position, heading, speed, grounded, up-vector) written by the physics step and read by the camera, minimap, zones, grass and fireflies; <code>input</code> (<code>lib/input.ts</code>) written by keyboard and joystick and read by the car; <code>themeState</code> (<code>world/theme.ts</code>) eased each frame and read by lights, fog, shaders and shared materials.</li>
+</ul>
+<h3>4.3 Loading and fallback flow</h3>
+<ol>
+  <li><code>lib/capabilities.ts</code> runs once: WebGL present? software renderer? data-saver? ≤ 2 cores or ≤ 2 GB? <code>prefers-reduced-motion</code>? Any of these → <code>fallback</code>, otherwise <code>play</code>. <code>?view=</code> and a saved choice override.</li>
+  <li>In play mode the loader shows real milestones: fonts (10 %) → world chunk requested (25 %) → chunk arrived (50 %) → physics initialised (75 %) → shaders compiled (92 %) → four frames rendered (100 %).</li>
+  <li>If no frame has rendered after 15 s, or the world throws (an error boundary wraps it), the fallback card is shown instead of a blank page.</li>
+  <li>The welcome card waits for the visitor's Start click, which also unlocks audio.</li>
+</ol>
+
+<h2>5. The world, area by area</h2>
+<p>A 200 × 200 m rounded-square island (<code>ISLAND.half = 100</code>, corner radius 34, 5 m beach) in the sea, with invisible walls at ±96 m. Tiled paths run from the start to every area and end in tiled plazas. Positions are in <code>zones</code> (data file) and <code>world/layout.ts</code>.</p>
+<table>
+  <tr><th>Area</th><th>Centre</th><th>Contents</th><th>On <kbd>E</kbd></th></tr>
+  <tr><td>Home</td><td>0, 0</td><td>Name as physical 3D letters (low density, easy to knock over), painted tagline, start pad, painted arrows to each area, four lanterns, two benches</td><td>—</td></tr>
+  <tr><td>About</td><td>−40, −16</td><td>The 11 tools from <code>primaryStack</code> as a 4-3-2-1 pyramid of crates, labels on two faces, dynamic bodies</td><td>Bio, principles, stack, full stack by area</td></tr>
+  <tr><td>Experience</td><td>40, −16</td><td>One pillar per role plus education; height ∝ months in the role (capped 7 m), newest first; period/company on the face, title painted on the ground</td><td>Full bullets with metrics</td></tr>
+  <tr><td>Projects</td><td>0, −56</td><td>Five billboards in an arc; drive onto a parking ring and the board lights up</td><td>Case study dialog with prev/next and a link to the write-up on the main site; from the plaza, a list of all five</td></tr>
+  <tr><td>Contact</td><td>0, 36</td><td>Mailbox with the email; five knockable blocks with the social handles</td><td>Email CTA and links (GitHub, X, LeetCode, LinkedIn, blog)</td></tr>
+  <tr><td>Blog</td><td>−46, 40</td><td>A roofed notice board with the six posts from blog.atuldeepsingh.com pinned as paper cards (date, read time, title, tags), a stack of journals to scatter, a bench; lamp bar and light wash at night</td><td>Post list with a link to each write-up (<code>/#/writing/&lt;slug&gt;</code>) and to the blog index</td></tr>
+  <tr><td>Playground</td><td>46, 40</td><td>Hot Wheels stunt park (section 8); bowling (ten pins, counted on the HUD) and a brick wall at the back</td><td>—</td></tr>
+</table>
+<div class="two">
+  <figure><img src="images/fig-06-about-panel.jpg" alt="About panel"><figcaption>Fig. 5 — About: crates knocked over, the panel opened with E. (Figs 5–7 were captured before the terrain rewrite; the ground has since changed, the objects have not.)</figcaption></figure>
+  <figure><img src="images/fig-07-experience.jpg" alt="Experience pillars"><figcaption>Fig. 6 — Experience pillars, height by duration.</figcaption></figure>
+</div>
+<div class="two">
+  <figure><img src="images/fig-08-contact-panel.jpg" alt="Contact panel"><figcaption>Fig. 7 — Contact: mailbox, handle blocks, the panel.</figcaption></figure>
+  <figure><img src="images/fig-09-project-dialog.jpg" alt="Project dialog"><figcaption>Fig. 8 — A project's case study, opened from its parking ring.</figcaption></figure>
+</div>
+<figure><img src="images/fig-15-blog.jpg" alt="Blog area"><figcaption>Fig. 8b — Blog: the notice board with the six posts pinned, the journal stack, the parking ring, and the panel with links to each write-up.</figcaption></figure>
+
+<h2>6. Controls</h2>
+<table class="nowrap">
+  <tr><th>Keys</th><th>Action</th></tr>
+  <tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> / arrows</td><td>Drive (arrow keys and Space are prevented from scrolling the page)</td></tr>
+  <tr><td><kbd>Shift</kbd></td><td>Boost (×1.5 top speed)</td></tr>
+  <tr><td><kbd>Space</kbd></td><td>Brake</td></tr>
+  <tr><td><kbd>E</kbd> / <kbd>Enter</kbd></td><td>Open what you are next to (a billboard's case study, or the area's panel)</td></tr>
+  <tr><td><kbd>R</kbd></td><td>Back to start (also the "I'm stuck" button). The car also resets itself below the floor or above 40 m</td></tr>
+  <tr><td><kbd>H</kbd></td><td>Horn</td></tr>
+  <tr><td><kbd>N</kbd></td><td>Day / night</td></tr>
+  <tr><td><kbd>M</kbd></td><td>Sound on / off</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>Close dialog → close panel → close controls</td></tr>
+</table>
+<p>Touch devices get an on-screen joystick (pointer-captured pad, 60 px throw), brake, horn and reset buttons; the zone prompt and panel sit above them. Keystrokes typed into inputs or on focused buttons/links are not treated as driving input.</p>
+
+<h2 class="pb">7. The car: physics</h2>
+<p><code>world/Car.tsx</code>. One Rapier dynamic rigid body, free to rotate, with a <em>frictionless rounded</em> chassis collider (a box reaching down to where the wheels touch, radius 0.2 so it glides over track seams) and continuous collision detection. Wheels are visual only. Every physics step (<code>useBeforePhysicsStep</code>, 60 Hz):</p>
+<ol>
+  <li><strong>Ground probe.</strong> A ray from the centre along the body's <em>own</em> down, length <code>HALF_H + 0.6</code>, excluding the car. A hit gives the surface normal (flipped toward the body's up; a zero normal from a probe starting inside geometry is treated as level). This is what makes ramps, the loop ceiling and landing on the wheels all one code path.</li>
+  <li><strong>Grip and drag</strong> act on the velocity component along the surface: 88 % of sideways velocity removed on flat ground, only 12 % on walls (|normal.y| &lt; 0.6) so the loop's rails can steer; drag 0.99 per step (0.998 while a booster pad is active); brake ×0.9. In the air, 0.999 drag on x/z only. On steep surfaces the velocity component <em>away</em> from the surface is zeroed so seams don't throw the car off.</li>
+  <li><strong>Throttle</strong>: an impulse along the surface tangent of the forward vector, up to 21 m/s (×1.5 boost, ×0.6 reverse); 12 % strength in the air for a little air control.</li>
+  <li><strong>Angular velocity is set directly</strong> to: steering about the body's up (rate scales with speed so it won't spin on the spot, flips in reverse, 35 % in the air) + a righting term turning the body's up toward the surface normal (gain 20, world up with gain 3.5 when airborne, capped 12 rad/s) + a <em>feed-forward</em> term equal to how fast the surface normal itself is turning between steps (the loop turns it at v/r). On any slope the nose is also steered toward the direction of travel so rails guide the car instead of scrubbing it.</li>
+  <li><strong>Loop channel assist</strong>: inside the loop's footprint, the car is pulled toward the helix centreline and its nose pointed along the helix tangent, the way a real track's groove holds a toy car.</li>
+  <li><strong>Booster pads</strong>: crossing a pad heading north sets the velocity along the surface to 34 m/s and starts a 2.6 s window of boost-level drag; 0.6 s cooldown.</li>
+  <li><strong>Stunt tracking</strong>: air time &gt; 0.35 s on landing counts a jump (best air, longest distance); upside down above the loop radius then upright near the ground counts a loop; crossing the hoop's plane heading north inside its radius counts a hoop. Each writes to the store and shows a toast.</li>
+  <li><strong>Collision sound</strong>: the car remembers the velocity it set (plus expected gravity and its own throttle impulse); a large difference from what the solver returns means something was hit, and the impact sound is scaled by that difference.</li>
+  <li><strong>Publish</strong> position, heading, speed, grounded and up-vector to <code>carState</code>.</li>
+</ol>
+<p>The camera (<code>world/CameraRig.tsx</code>) is a fixed-angle follow camera at offset (−15, 22, 18) that never rotates; it eases toward the car, follows jumps 60 % of the way up, pulls back with speed, by 20–45 % on portrait screens, and by 35 % inside the playground. The shadow-casting light rides along so shadows stay sharp near the car.</p>
+
+<h2>8. The stunt park</h2>
+<p><code>world/StuntPark.tsx</code>, layout in <code>layout.ts › stuntPark</code>. Orange track with blue rails, Hot Wheels colours. Curved surfaces are built from short cuboid plank colliders (robust against a fast body); visuals are solid extruded profiles where seams would show.</p>
+<ul>
+  <li><strong>Two booster pads</strong> (6 × 5 m, yellow chevrons) at the south of the park, flinging the car north at 34 m/s.</li>
+  <li><strong>Loop</strong>: radius 5.5 m, width 5 m, 48 planks with rails. It is a <em>helix</em>: over one turn the track shifts 6 m east, so the descending side lands beside the entry lane rather than back on it (the first, flat version blocked its own entry).</li>
+  <li><strong>Jump ramp</strong>: a 9 m long, 2.8 m high wedge (convex-hull collider) with rails, and a <strong>hoop</strong> (yellow torus, radius 2.8) 5.2 m up, 20 m north of it. The landing strip to the north is kept clear of trees.</li>
+  <li><strong>Quarter pipe</strong>: radius 4.5 m, 24 m long, along the south edge, 12 plank colliders plus a solid back and coping. No scripted stunt; it launches the car.</li>
+  <li><strong>Bowling</strong>: ten pins (cylinder colliders) in a 1-2-3-4 triangle, a heavy ball; pins that tilt past ~50° count on the HUD. A <strong>brick wall</strong> of 30 bricks (12 on low quality).</li>
+</ul>
+<figure><img src="images/fig-05-stunt-park.jpg" alt="Stunt park"><figcaption>Fig. 9 — The stunt park: booster pads, loop, jump ramp and hoop, quarter pipe, bowling lane. The camera pulls back 35 % here.</figcaption></figure>
+
+<h2 class="pb">9. Terrain, grass and scenery</h2>
+<h3>9.1 Ground map (<code>world/groundMap.ts</code>)</h3>
+<p>The island's surface is painted once into a canvas (2048 px on high quality, 1024 on low) and used as the texture of an extruded rounded square with a 2.6 m cliff (<code>world/Island.tsx</code>). In paint order: water, sand island, grass inset by the beach, large soft mottling (1 800 ellipses), fine speckle (9 000), a value-noise overlay for grain, dry yellowed drifts, flowers, sand patches (the whole stunt park is sand), worn earth along both sides of every path, the tile pattern (1.25 m tiles in three tones with grout lines, drawn as a single pattern so the grid is continuous across paths and plazas), tile edges, and plazas. A second 512 px <strong>mask</strong> (white grass, red sand, black paved/water) is read by the grass and flower shaders (blades only grow on white) and by the scatter code for trees, bushes and rocks.</p>
+<h3>9.2 Grass (<code>world/Grass.tsx</code>)</h3>
+<p>One instanced draw: 70 000 blades (30 000 on low). Each blade is a tapered seven-vertex strip (three quads and a tip) bent along a quadratic curve, so it reads as a leaf. Blades are placed in clumps of 3–7 sharing height and dryness, lean a little, and sway in a wind field of two travelling waves plus a slow gust band. The fragment shader mixes root → tip colour, yellows some blades, darkens the root slightly, and lights with a wrapped half-Lambert from the sun direction plus translucency when lit from behind. The patch of blades <strong>wraps around the car</strong> with a modulo, so the ground always looks covered while the count stays fixed; blades on paving, sand or water collapse to zero height through the mask. <code>world/Flowers.tsx</code> uses the same trick for billboarded wildflowers in drifts (1 400 / 600).</p>
+<div class="two">
+  <figure><img src="images/fig-02-grass-edge-day.jpg" alt="Grass at the island edge, day"><figcaption>Fig. 10 — Grass, flowers, a pine, a rock, the beach and the sea at the south-west edge.</figcaption></figure>
+  <figure><img src="images/fig-03-grass-edge-night.jpg" alt="Grass at the island edge, night"><figcaption>Fig. 11 — The same spot at night: moonlit blades, fireflies, dimmed flowers.</figcaption></figure>
+</div>
+<h3>9.3 Sky and water</h3>
+<p><code>world/Sky.tsx</code>: a gradient dome (horizon → zenith) drawn behind everything, with a sun/moon disc and glow along <code>SUN_DIR</code>, hashed stars fading in at night, and sixteen billboard clouds ringing the camera and drifting slowly. Fog, sea haze and sky horizon share one theme colour. <code>world/Water.tsx</code>: one 900 m plane with a shader: deep → shallow gradient from a signed-distance function of the island outline, ripples rolling toward the shore, a foam band hugging the cliff, two scales of sparkle.</p>
+<h3>9.4 Trees, bushes, rocks, props</h3>
+<p><code>world/Nature.tsx</code> places 130 trees (70 on low) of four kinds from a seeded generator, only on grass, away from plazas, boards, the central avenue, the stunt park and the jump's landing strip, at least 5.5 m apart. Pines (stacked cones) cluster toward the island edge, cherries toward the middle; oaks and birches have a shaded base blob, two mid blobs and a lit crown; every tree has a tapered trunk with a root flare and a soft bare-earth decal beneath. Ninety bushes (two blobs, some with a blossom) and sixty rocks (a boulder with a smaller stone leaning on it; sand-coloured on sand). <code>world/Props.tsx</code>: lanterns at each area's path mouth and four at home, benches, fences. <code>world/Label.tsx</code> renders every in-world text as a canvas texture on a plane, so there are no font downloads and no suspense on the hot path; ground paint is rotated by <code>GROUND_TEXT_ROT</code> so it reads horizontally from the fixed camera.</p>
+
+<h2>10. Day and night</h2>
+<p><kbd>N</kbd>, the ☾/☀ button, or <code>?theme=</code>; the default follows <code>prefers-color-scheme</code> and the choice is saved (<code>ads:theme</code>). <code>world/theme.ts</code> holds two full palettes (sky zenith/horizon, fog, hemisphere and sun light, grass colours, water, foam, cloud, label tint, and a <code>lamp</code> value 0 → 1). Each frame <code>lerpTheme</code> eases the live palette toward the target (a two-second dusk); lights, fog, the grass/flower/water/sky shaders, every label and the shared lamp materials read the live values. At night the lanterns glow and throw warm pools on the ground, the billboards get a lamp bar and a light wash, the car's headlights brighten and a spotlight comes on, fireflies drift over the grass (one Points draw, wrapping like the grass), the vignette deepens, and birds give way to crickets.</p>
+<figure><img src="images/fig-04-night-home.jpg" alt="Night at the home plaza"><figcaption>Fig. 12 — Night at the start: headlight beam, lantern pools, fireflies, the painted tagline under moonlight.</figcaption></figure>
+
+<h2 class="pb">11. Sound</h2>
+<p><code>lib/audio.ts</code>. Everything is synthesised with the Web Audio API; there are no audio files to license or download. The graph is built on the Start click (browsers keep audio locked until a user gesture) and runs through a compressor; levels change with <code>setTargetAtTime</code> so nothing clicks; the context is suspended while the tab is hidden or sound is off.</p>
+<table>
+  <tr><th>Sound</th><th>How</th><th>Driven by</th></tr>
+  <tr><td>Engine</td><td>Sawtooth + sub-square → soft clipper → low-pass; a band-passed pink-noise layer for exhaust</td><td>Pitch and cutoff follow speed; louder on throttle; brighter on boost</td></tr>
+  <tr><td>Tyres</td><td>Band-passed noise at 900 Hz</td><td>∝ speed while grounded</td></tr>
+  <tr><td>Wind</td><td>Band-passed noise at 2.4 kHz</td><td>∝ speed²</td></tr>
+  <tr><td>Impacts</td><td>Low-passed noise burst + descending sine thump</td><td>Velocity jump the solver imposed on the car (section 7.8); 80 ms debounce</td></tr>
+  <tr><td>Landing</td><td>Impact + a short triangle "boing"</td><td>Air time</td></tr>
+  <tr><td>Booster</td><td>Rising sine sweep + rising band-passed noise</td><td>Pad crossing</td></tr>
+  <tr><td>Loop / hoop / air</td><td>Arpeggio / two-note chime / single note</td><td>Stunt events</td></tr>
+  <tr><td>Bowling pin</td><td>High-passed click + falling sine</td><td>Each pin that falls</td></tr>
+  <tr><td>Breeze</td><td>Low-passed noise with a 0.07 Hz swell</td><td>Always</td></tr>
+  <tr><td>Birds</td><td>2–4 frequency-swept sine chirps, random pan, every 2.5–9 s</td><td>Day (fades with the lamp value)</td></tr>
+  <tr><td>Crickets</td><td>Two pulsed sines at 4.3 / 3.9 kHz, panned left/right</td><td>Night</td></tr>
+  <tr><td>Horn</td><td>Two detuned saws through a low-pass</td><td><kbd>H</kbd> held, or the touch button</td></tr>
+  <tr><td>UI click</td><td>Short 1.8 kHz sine</td><td>Start, mute, theme buttons</td></tr>
+</table>
+<div class="callout"><p><strong>Not verified by ear.</strong> Headless Chrome cannot play audio. The graph constructs without errors and every call is a no-op until the context is running, but the mix and the engine's character were tuned by reasoning, not listening. Gains live in <code>update()</code>, oscillator types in <code>buildEngine()</code>.</p></div>
+
+<h2>12. HUD, panels and the fallback</h2>
+<p><code>ui/Hud.tsx</code> is everything HTML over the canvas: the welcome card (controls summary, Start, link to the regular site); the top bar (Controls, I'm stuck, Sound, Day/Night, Quality, link to atuldeepsingh.com); a toast for stunts; the minimap (SVG, car marker updated by rAF) with pins and stunt tallies beneath; the zone prompt ("Playground — Ramps, a loop and a hoop…", with Read/Open); the slide-in content panel; touch controls; and the project dialog (<code>ui/ProjectDialog.tsx</code>, a native <code>&lt;dialog&gt;</code>: Esc and backdrop close, focus trapped and returned, prev/next, link to the main site). Content blocks for panels and dialog are in <code>ui/content.tsx</code>. <code>ui/Fallback.tsx</code> is the card shown when the world cannot run: short explanation, the reported reasons, "Go to the portfolio →" and "Try the 3D version anyway".</p>
+<div class="two">
+  <figure><img src="images/fig-10-fallback.jpg" alt="Fallback card"><figcaption>Fig. 13 — The fallback card, linking to the regular site.</figcaption></figure>
+  <figure><img src="images/fig-11-mobile-park.jpg" alt="Mobile layout"><figcaption>Fig. 14 — Mobile 390×844 in the stunt park: compact top bar, joystick, brake, horn, reset.</figcaption></figure>
+</div>
+
+<h2>13. Performance and quality tiers</h2>
+<ul>
+  <li>Shell ≈ 25 kB gzip (57 kB app JS + 8 kB vendor + 27 kB CSS). World chunks: three 193 kB, fiber + drei 124 kB, Rapier 841 kB, world code 22 kB (gzip). The loader covers the download; the first optimisation if load time matters is switching to <code>@dimforge/rapier3d</code> with a real <code>.wasm</code> asset, which roughly halves the Rapier chunk.</li>
+  <li>Pixel ratio capped at 2 (1.5 on low-power devices). No tone mapping (<code>flat</code>), so colours render as authored. Light intensities are in three.js's physically-correct units; day is tuned so an upward face receives ≈ 1.1 × its albedo.</li>
+  <li><strong>Quality tiers.</strong> Phones and devices reporting ≤ 2 cores or ≤ 2 GB start on <em>low</em>; everything else on <em>high</em>. drei's <code>PerformanceMonitor</code> lowers DPR to 1 under 45 fps and, after three flip-flops, switches to low. Low means: no shadows, 30 000 blades instead of 70 000, 600 flowers instead of 1 400, 70 trees / 40 bushes / 30 rocks instead of 130 / 90 / 60, a smaller brick wall, a 1024 px ground map. The Quality button toggles manually.</li>
+  <li>Draw calls are kept low by design: grass, flowers and fireflies are one instanced draw each; the sky is one dome; water one plane; labels are textured planes.</li>
+  <li>Rapier clamps each frame's physics to 0.5 s, so on a machine rendering at 2 s/frame (SwiftShader) the car moves at a quarter speed. Irrelevant on real hardware; it explains why headless screenshots under-report distance.</li>
+</ul>
+
+<h2>14. Accessibility</h2>
+<ul>
+  <li>Panels, dialog, HUD and fallback card are real HTML; the in-world text is decorative duplication. Everything interactive is keyboard-reachable with visible focus; the skip link jumps to the HUD.</li>
+  <li>Reduced motion: the world is motion by definition, so these visitors get the fallback card with the regular site one click away and the 3D version one click away too.</li>
+  <li>Arrow keys and Space don't scroll the page; the page itself cannot scroll in play mode.</li>
+  <li>Meta/OG tags are copied from the current site, plus <code>twitter:site</code>; <code>og:url</code> and <code>canonical</code> point at this build's own URL (placeholder <code>drive.atuldeepsingh.com</code>).</li>
+</ul>
+
+<h2 class="pb">15. Content and the data file</h2>
+<p>All copy is in <code>src/data/portfolio.ts</code>. The portfolio content (bio, principles, stack groups, two roles with bullets, education, five projects with problem/contribution/decisions/impact/stack/links, two side projects, links) was lifted verbatim from the current site's JavaScript bundle (<code>index-sj8Nlzqa.js</code>) on 5 December. Also there: <code>zones</code> (id, label, HUD hint, centre, radius), <code>world</code> (welcome and fallback copy, controls list, sign text), <code>primaryStack</code> (the eleven crates), and <code>blog</code> (URL helpers, intro and the six posts, read from blog.atuldeepsingh.com's bundle on 6 December; the blog is hash-routed, so posts live at <code>/#/writing/&lt;slug&gt;</code>). There is no feed: a new post is one entry in <code>blog.posts</code>, and both the board and the panel pick it up. World geometry constants are in <code>world/layout.ts</code>.</p>
+<p class="small">Two pieces of content are mine, not from the site: the "HUFT mobile app APIs" project's <em>problem</em> and <em>decisions</em> fields (the old site only had a one-liner and "+25 % monthly active users"), and all zone hints, welcome and fallback text. Links: GitHub <code>Atul090</code>, X <code>@0xatul_</code>, LeetCode <code>999atulsingh</code> as given in the brief; LinkedIn, blog and email from the old site. <code>links.resume</code> points at <code>/resume.pdf</code>, which is not in <code>public/</code>; the panels do not render it today.</p>
+
+<h2>16. Verification</h2>
+<p>No real GPU was available to me, so all checks were headless Chrome (SwiftShader) driven over the DevTools protocol with synthetic key presses, against both the dev server and <code>vite preview</code> of the production build. Three small Node scripts did the work: one navigates, waits for the HUD, injects key presses and screenshots; one samples <code>carState</code> and the store every 0.5 s; one polls the loader and collects console output.</p>
+<table>
+  <tr><th>Check</th><th>Result</th></tr>
+  <tr><td>Load → welcome → Start → drive north to the project plaza → <kbd>E</kbd></td><td>Zone panel opens; parking on the middle board's ring and <kbd>E</kbd> opens its case study with the site link (production build)</td></tr>
+  <tr><td>About, Experience, Contact</td><td>Zone detected, prompt shown, panel opens with <kbd>E</kbd>; crates and blocks knock over</td></tr>
+  <tr><td>Loop (<code>?spawn=50,64</code>, hold forward)</td><td>Booster to 36 m/s, grounded throughout, upside down at 10 m (up-vector y = −0.99), upright exit → <code>loops: 1</code>; re-verified after the speed reduction</td></tr>
+  <tr><td>Jump + hoop (<code>?spawn=64,66</code>)</td><td>1.2 s airborne, 44 m flight, through the hoop → <code>hoops: 1</code>, landed on its wheels</td></tr>
+  <tr><td>Day and night</td><td>Start pad and island edge at <code>?quality=low&amp;grass=9000</code>; grass green with lit tips, flowers, pine, rocks, beach, water; night with moonlit grass and fireflies</td></tr>
+  <tr><td>Mobile 390×844, coarse pointer</td><td>Welcome, joystick/brake/horn/reset, compact top bar, prompt above the controls, booster toast in the park</td></tr>
+  <tr><td>Blog (<code>?spawn=-46,52</code>, forward, brake, <kbd>E</kbd>)</td><td>Zone detected, ring lights up, panel opens with the six posts and working links; board cards legible; zone on the minimap</td></tr>
+  <tr><td>Fallback</td><td><code>?view=fallback</code> renders the card; its link resolves to <code>https://atuldeepsingh.com/</code></td></tr>
+  <tr><td>Console</td><td>No errors or exceptions in any run; only two upstream deprecation warnings (Rapier init signature, three's PCFSoftShadowMap alias)</td></tr>
+  <tr><td>Build</td><td><code>tsc -b</code> clean; <code>vite build</code> clean</td></tr>
+</table>
+<div class="callout"><p><strong>What headless cannot tell you:</strong> frame rate on your laptop and phone, how the car feels, how the sound mixes. Those three need a real run. The quality tiers and the constants in section 19 are the levers.</p></div>
+
+<h2>17. Problems found and fixed</h2>
+<p>In the order they were met. Each cost real time and is worth knowing about if you change the code.</p>
+<ol>
+  <li><strong>drei <code>Html</code> labels scrolled with the page</strong> (iteration 1). The canvas used <code>eventSource</code>, so drei portalled labels into <code>#root</code>. Fixed then by portalling into the fixed canvas wrapper; moot now.</li>
+  <li><strong>drei <code>Text</code> stalled the loader.</strong> drei's troika text component (a web worker plus a remote font) never resolved its suspense boundary in headless Chrome, so <code>Physics</code> never rendered its children. Every in-world label was replaced with a canvas-texture plane (<code>world/Label.tsx</code>); no network, no suspense.</li>
+  <li><strong>The car would not move.</strong> Ground friction pinned the chassis. The collider is now frictionless (<code>CoefficientCombineRule.Min</code>) and grip/drag/braking are applied by hand each step.</li>
+  <li><strong>Land rendered at ~58 % brightness while the sea stayed bright.</strong> three.js ≥ r155 uses physically-correct light units; "intensity 1" is dim. Lights retuned.</li>
+  <li><strong>Lantern light pools were hard flat discs.</strong> Replaced with a radial-gradient texture.</li>
+  <li><strong>The loop blocked its own entrance.</strong> A flat loop's descending planks sit over the entry lane; a ray test from the lane showed the car hitting a plank at 39 m. The loop became a helix shifted 6 m east.</li>
+  <li><strong>The car tumbled on exiting the loop.</strong> The yaw-assist code reused the feed-forward accumulator as a scratch vector, injecting a roll every step on the loop. Separate scratch vector; the loop completes cleanly.</li>
+  <li><strong>Seam hops on steep track</strong> threw the car off; velocity away from the surface is now zeroed on steep surfaces and the probe is 0.2 m longer.</li>
+  <li><strong>Grass came out nearly black.</strong> The first realistic-grass shader stacked four darkening factors (root occlusion × half-Lambert² × shade × a dark base colour). Floors raised, blades widened, base colour brightened.</li>
+  <li><strong>Port collisions during testing.</strong> A stopped dev-server wrapper left an orphaned Vite process on 5180; a new server failed to start and a stale build was served for a while. Not a code issue, but if a change "doesn't appear", check <code>ss -ltnp | grep 51</code>.</li>
+  <li><strong>Quality detection was too aggressive.</strong> ≤ 4 cores or ≤ 4 GB started on low, which caught ordinary laptops. Now ≤ 2 / ≤ 2, with the runtime monitor as the safety net.</li>
+  <li><strong>Skip link pointed at an element that only exists while a panel is open.</strong> Now targets the HUD container.</li>
+</ol>
+
+<h2>18. Deploy</h2>
+<p>The regular site keeps <code>atuldeepsingh.com</code>. Host this build on a subdomain and link to it from the main site. <code>drive.atuldeepsingh.com</code> is the placeholder used in <code>index.html</code> (<code>og:url</code>, <code>canonical</code>) and below; change both if you pick another name.</p>
+<h4>Vercel</h4>
+<ol>
+  <li>Push to GitHub and import at vercel.com. <code>vercel.json</code> sets the build command, output directory, SPA rewrite and immutable cache headers for <code>/assets</code>.</li>
+  <li>Project → Settings → Domains → add <code>drive.atuldeepsingh.com</code>.</li>
+  <li>At the DNS provider add <strong>CNAME</strong> <code>drive</code> → <code>cname.vercel-dns.com</code> (use the value Vercel shows if it differs). The apex, <code>www</code>, <code>blog</code>, <code>gipher</code>, <code>genify</code>, MX and TXT records are untouched.</li>
+  <li>Verify: <code>curl -sI https://drive.atuldeepsingh.com | head -5</code>; check <code>/logo.png</code> resolves for the OG image.</li>
+</ol>
+<h4>Netlify</h4>
+<p>Import from Git; <code>netlify.toml</code> provides build, publish, redirect and headers. Add <code>drive.atuldeepsingh.com</code> as a custom domain; <strong>CNAME</strong> <code>drive</code> → <code>&lt;site&gt;.netlify.app</code>.</p>
+<h4>Linking from the main site</h4>
+<p>One line in the hero or footer of atuldeepsingh.com ("Prefer to drive? → drive.atuldeepsingh.com") is enough; the world links back from the welcome card, the top bar, every panel and the project dialog.</p>
+
+<h2>19. Tuning reference</h2>
+<table class="nowrap">
+  <tr><th>Constant</th><th>Where</th><th>Value</th><th>Effect</th></tr>
+  <tr><td><code>MAX_SPEED</code></td><td>Car.tsx</td><td>21 m/s</td><td>Top speed (was 25)</td></tr>
+  <tr><td><code>ACCEL</code></td><td>Car.tsx</td><td>48 N</td><td>Acceleration against the ~4 kg chassis</td></tr>
+  <tr><td><code>BOOST</code> / <code>REVERSE</code></td><td>Car.tsx</td><td>1.5 / 0.6</td><td>Shift multiplier / reverse fraction</td></tr>
+  <tr><td><code>STEER_RATE</code></td><td>Car.tsx</td><td>2.6 rad/s</td><td>Steering at low speed; scales down with speed</td></tr>
+  <tr><td><code>GRIP</code> / <code>DRAG</code></td><td>Car.tsx</td><td>0.88 / 0.99</td><td>Lateral velocity removed per step / rolling drag</td></tr>
+  <tr><td><code>BOOST_PAD_SPEED</code></td><td>layout.ts</td><td>34 m/s</td><td>Speed a booster pad sets; sized for the loop</td></tr>
+  <tr><td><code>stuntPark.loop</code></td><td>layout.ts</td><td>r 5.5, w 5, shift 6</td><td>Loop radius, width, helix offset</td></tr>
+  <tr><td><code>stuntPark.jump</code> / <code>hoop</code></td><td>layout.ts</td><td>9 × 2.8 m / y 5.2, r 2.8</td><td>Ramp size / hoop height and radius</td></tr>
+  <tr><td><code>stuntPark.cameraZoom</code></td><td>layout.ts</td><td>1.35</td><td>Camera pull-back in the playground</td></tr>
+  <tr><td><code>CAMERA_OFFSET</code></td><td>layout.ts</td><td>(−15, 22, 18)</td><td>Camera angle and distance</td></tr>
+  <tr><td>Grass count / patch</td><td>World.tsx</td><td>70 000 / 64 m (30 000 / 50 m low)</td><td>Density; <code>?grass=N</code> overrides</td></tr>
+  <tr><td><code>FAIL_SAFE_MS</code></td><td>LoadingScreen.tsx</td><td>15 000</td><td>Time before the fallback card replaces the loader</td></tr>
+  <tr><td><code>PerformanceMonitor bounds</code></td><td>World.tsx</td><td>[45, 60] fps, 3 flip-flops</td><td>When DPR drops and quality goes low</td></tr>
+  <tr><td>Palettes</td><td>theme.ts</td><td><code>THEMES.day</code> / <code>.night</code></td><td>Every colour and light level, lamp value</td></tr>
+  <tr><td>Audio gains</td><td>audio.ts</td><td><code>update()</code>, <code>buildEngine()</code></td><td>Mix levels, engine character</td></tr>
+</table>
+<p class="small">Testing through a tunnel: <code>vite.config.ts › server.allowedHosts</code> lists the ngrok hostname (Vite rejects unknown <code>Host</code> headers otherwise); free ngrok URLs change on every restart, so widen it to <code>['.ngrok-free.app']</code> if that gets tedious.</p>
+<p class="small">URL flags for testing: <code>?view=play|fallback</code>, <code>?theme=day|night</code>, <code>?quality=low|high</code>, <code>?grass=N</code>, <code>?spawn=x,z</code> (the park is around <code>52,64</code>), <code>?world=letters,signs,…</code> to mount only some props.</p>
+
+<h2>20. Assumptions, stubs and open decisions</h2>
+<ol>
+  <li><strong>Subdomain.</strong> <code>drive.atuldeepsingh.com</code> is a placeholder in <code>index.html</code> and the README.</li>
+  <li><strong>Car and world geometry are primitives</strong> (boxes, cylinders, cones, icosahedra), not modelled assets. A GLTF car is a one-component swap in <code>world/Car.tsx</code>.</li>
+  <li><strong>Audio is synthesised</strong>; it sounds like a toy, not a recording. A looped engine sample with <code>playbackRate</code> following speed would drop into <code>buildEngine()</code>.</li>
+  <li><strong>Content</strong> mirrors the current site except the items in section 15. <code>/resume.pdf</code> is referenced but absent.</li>
+  <li><strong>Palettes, zone copy, the welcome text ("Atul's garage") and the stunt-park tuning</strong> are my choices.</li>
+  <li><strong>Pillar heights</strong> come from <code>start</code>/<code>end</code> months in <code>experience</code>; the HUFT pillar is capped at 7 m.</li>
+  <li><strong>Reduced-motion visitors get the fallback card</strong> rather than a frozen world; flip in <code>lib/capabilities.ts</code> if you disagree.</li>
+  <li><strong>No multiplayer, no achievements, no racetrack</strong> (Bruno's 2025 version has all three).</li>
+  <li><strong>Fonts</strong> (Inter, Space Grotesk, JetBrains Mono) load from Google Fonts for the HUD; in-world labels use whichever of them is available to the canvas.</li>
+  <li><strong>OG image</strong> is still the 512 × 512 logo; a 1200 × 630 card would preview better.</li>
+</ol>
+
+<h2>21. File map</h2>
+<table>
+  <tr><th>Path</th><th>Purpose</th></tr>
+  <tr><td><code>src/data/portfolio.ts</code></td><td>All content: bio, stack, experience, projects, links, zones, world copy, controls</td></tr>
+  <tr><td><code>src/App.tsx</code></td><td>Mode switch, lazy World, loader, HUD, keyboard install</td></tr>
+  <tr><td><code>src/store/useAppStore.ts</code></td><td>Zustand store + mutable <code>carState</code></td></tr>
+  <tr><td><code>src/lib/capabilities.ts</code></td><td>Play vs fallback decision, low-power flag, DPR cap, overrides</td></tr>
+  <tr><td><code>src/lib/input.ts</code></td><td>Keyboard/joystick → <code>input</code>; action listeners (interact, reset, escape, night, mute)</td></tr>
+  <tr><td><code>src/lib/audio.ts</code></td><td>Synthesised sound engine</td></tr>
+  <tr><td><code>src/lib/theme.ts</code></td><td>Theme name persistence (no three.js, so the shell can read it)</td></tr>
+  <tr><td><code>src/components/ui/Hud.tsx</code></td><td>Welcome, top bar, toast, minimap, prompt, panel, touch controls</td></tr>
+  <tr><td><code>src/components/ui/ProjectDialog.tsx</code></td><td>Case-study dialog</td></tr>
+  <tr><td><code>src/components/ui/content.tsx</code></td><td>About / experience / project / contact HTML blocks</td></tr>
+  <tr><td><code>src/components/ui/Fallback.tsx</code></td><td>Card linking to the regular site</td></tr>
+  <tr><td><code>src/components/ui/LoadingScreen.tsx</code>, <code>Minimap.tsx</code>, <code>Joystick.tsx</code></td><td>Loader with fail-safe; SVG map; touch pad</td></tr>
+  <tr><td><code>src/components/world/World.tsx</code></td><td>Canvas, Physics, atmosphere, quality, error boundary, ready probe, vignette</td></tr>
+  <tr><td><code>src/components/world/layout.ts</code></td><td>Palette, island, camera, plazas, paths, billboards, stunt park, pad speed, spawn override</td></tr>
+  <tr><td><code>src/components/world/theme.ts</code></td><td>Day/night palettes, live easing, shared lamp materials, sun direction</td></tr>
+  <tr><td><code>src/components/world/Car.tsx</code>, <code>CameraRig.tsx</code>, <code>Zones.tsx</code></td><td>Car physics and visuals; follow camera; zone and billboard detection</td></tr>
+  <tr><td><code>src/components/world/groundMap.ts</code>, <code>Island.tsx</code>, <code>Water.tsx</code>, <code>Sky.tsx</code></td><td>Painted ground + mask; island mesh and walls; water shader; sky dome and clouds</td></tr>
+  <tr><td><code>src/components/world/Grass.tsx</code>, <code>Flowers.tsx</code>, <code>Fireflies.tsx</code></td><td>Instanced, wrapping, mask-driven ground cover and night particles</td></tr>
+  <tr><td><code>src/components/world/Nature.tsx</code>, <code>Props.tsx</code>, <code>Signs.tsx</code>, <code>Label.tsx</code>, <code>textures.ts</code></td><td>Trees/bushes/rocks; lanterns/benches/fences; ground paint; canvas labels; texture helpers</td></tr>
+  <tr><td><code>src/components/world/Letters.tsx</code>, <code>StackCrates.tsx</code>, <code>ExperiencePillars.tsx</code>, <code>Billboards.tsx</code>, <code>ContactBlocks.tsx</code>, <code>BlogStand.tsx</code></td><td>The six content areas' 3D objects</td></tr>
+  <tr><td><code>src/components/world/StuntPark.tsx</code>, <code>Playground.tsx</code></td><td>Loop, ramp, hoop, pipe, boosters; bowling and bricks</td></tr>
+  <tr><td><code>public/logo.png</code>, <code>public/fonts/helvetiker_bold.typeface.json</code></td><td>Logo (favicon, OG, HUD); 3D letter font</td></tr>
+  <tr><td><code>vercel.json</code>, <code>netlify.toml</code>, <code>vite.config.ts</code></td><td>Deploy configs; build with manual chunks (vendor, three, r3f, rapier)</td></tr>
+  <tr><td><code>README.md</code>, <code>docs/</code></td><td>Developer readme; this document and its images</td></tr>
+</table>
+
+<h2>22. Sources</h2>
+<ul class="small">
+  <li>Bruno Simon's portfolio and its case study: <a href="https://bruno-simon.com/">bruno-simon.com</a>; <a href="https://www.awwwards.com/brunos-portfolio-case-study.html">awwwards.com/brunos-portfolio-case-study.html</a> (world built in Blender, 78 400 single-triangle grass blades looped around the camera, palette-texture colours, instancing, quality presets on mobile). The wrap-around grass patch and the "knock things over" tone here follow that article's description; the code is independent.</li>
+  <li>Three.js portfolio survey used for the research round: <a href="https://www.creativedevjobs.com/blog/best-threejs-portfolio-examples-2025">creativedevjobs.com</a>.</li>
+  <li>2026 "Tech Spec" trend commentary that informed the abandoned drawing-set iteration: <a href="https://studio2am.co/blogs/news/tech-spec-is-the-design-trend-replacing-clean-minimalism-in-2026">studio2am.co</a>.</li>
+  <li>Libraries: <a href="https://threejs.org/">three.js</a>, <a href="https://r3f.docs.pmnd.rs/">@react-three/fiber</a>, <a href="https://drei.docs.pmnd.rs/">@react-three/drei</a>, <a href="https://github.com/pmndrs/react-three-rapier">@react-three/rapier</a> (Rapier by Dimforge), <a href="https://tailwindcss.com/">Tailwind CSS</a>, <a href="https://zustand.docs.pmnd.rs/">Zustand</a>, <a href="https://vite.dev/">Vite</a>. The 3D letter font is three.js's bundled <code>helvetiker_bold</code>.</li>
+  <li>Blog posts: <a href="https://blog.atuldeepsingh.com/#/writing">blog.atuldeepsingh.com/#/writing</a>, titles, dates, read times and tags as published there.</li>
+  <li>Pink-noise generator: Paul Kellet's filter approximation, as commonly published.</li>
+</ul>
+
+<footer class="sig">Generated from the project at <code>/home/atul/Desktop/private/new_uk1</code>. Source for this document: <code>docs/documentation.html</code>; images in <code>docs/images/</code>. Regenerate the PDF with <code>google-chrome --headless=new --print-to-pdf=docs/atuls-garage-documentation.pdf docs/documentation.html</code>.</footer>
+
+</body>
+</html>
